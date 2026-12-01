@@ -1,4 +1,4 @@
-import { SMS_CONSENT, SMS_CONSENT_VERSION, TERMS_AGREEMENT, TERMS_VERSION, PRIVACY_VERSION } from "./content.ts";
+import { TERMS_AGREEMENT, TERMS_VERSION, PRIVACY_VERSION } from "./content.ts";
 import type { AuditRequest } from "./validation.ts";
 
 export const AUDIT_RECIPIENT = "brett@dreki-solutions.ai";
@@ -18,9 +18,6 @@ export function buildAuditEmail(data: AuditRequest) {
       `Owner: ${data.firstName} ${data.lastName}`,
       `Email: ${data.email}`, `Company: ${data.company}`,
       `City: ${data.city}`, `State: ${data.state}`, `Phone: ${data.phone}`, "",
-      `Text message authorization: ${data.smsConsent ? "YES — opted in" : "NO — do not text"}`,
-      `Consent wording version: ${SMS_CONSENT_VERSION}`,
-      `Consent wording shown: ${SMS_CONSENT}`, "",
       `Terms and Privacy Policy agreement: ${data.termsAccepted ? "YES — agreed" : "NO"}`,
       `Agreement wording: ${TERMS_AGREEMENT}`,
       `Terms version: ${TERMS_VERSION}`,

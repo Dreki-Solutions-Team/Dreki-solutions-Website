@@ -1,14 +1,6 @@
-export const SMS_CONSENT_VERSION = "2026-10-10.5";
 export const TERMS_VERSION = "2026-10-10.4";
 export const PRIVACY_VERSION = "2026-10-26.1";
 export const TERMS_AGREEMENT = "I agree to the Terms and Privacy Policy.";
-export const SMS_PURPOSE = "I agree to receive service texts from Dreki Solutions LLC: opt-in confirmations, appointment reminders, order and waitlist updates, and client project updates. No marketing or promotional texts.";
-export const SMS_DISCLOSURES = "Message frequency varies. Msg & data rates may apply.";
-export const SMS_HELP = "Reply HELP for help.";
-export const SMS_STOP = "Reply STOP to opt out.";
-export const SMS_OPTIONAL = "Consent is optional and not a condition of purchase.";
-export const SMS_CONSENT =
-  [SMS_PURPOSE, SMS_DISCLOSURES, SMS_HELP, SMS_STOP, SMS_OPTIONAL].join(" ");
 
 export const US_STATES = [
   "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado",

@@ -7,18 +7,17 @@ const payload = (overrides = {}) => ({
   submissionId: "2f3ff35d-76be-4d47-ae8b-daf6c56b44ad",
   firstName: " Avery ", lastName: "Morgan", email: "AVERY@example.com",
   company: "Example Services", city: "Miami", state: "Florida",
-  phone: "+1 (202) 555-0142", smsConsent: false, termsAccepted: true, website: "", elapsedMs: 3000,
+  phone: "+1 (202) 555-0142", termsAccepted: true, website: "", elapsedMs: 3000,
   ...overrides,
 });
 
-test("audit accepts both consent choices and normalizes details", () => {
-  for (const smsConsent of [false, true]) {
-    const data = validateAuditRequest(payload({ smsConsent }));
-    assert.equal(data.firstName, "Avery");
-    assert.equal(data.email, "avery@example.com");
-    assert.equal(data.smsConsent, smsConsent);
-    assert.equal(data.termsAccepted, true);
-  }
+test("audit normalizes details without a texting choice", () => {
+  const data = validateAuditRequest(payload());
+  assert.equal(data.firstName, "Avery");
+  assert.equal(data.email, "avery@example.com");
+  assert.equal(data.termsAccepted, true);
+  assert.equal("smsConsent" in data, false);
+  assert.ok(validateAuditRequest(payload({ smsConsent: true })));
 });
 
 test("audit requires all fields and rejects malformed requests", () => {
@@ -26,20 +25,18 @@ test("audit requires all fields and rejects malformed requests", () => {
     assert.equal(validateAuditRequest(payload({ [key]: "" })), null, key);
   }
   for (const override of [{ email: "bad" }, { phone: "123" }, { phone: "1234567890123456" },
-    { smsConsent: "true" }, { smsConsent: undefined }, { website: "bot" },
+    { website: "bot" },
     { elapsedMs: 50 }, { elapsedMs: Infinity }, { state: "not a state" },
     { company: "bad\r\nBcc: nobody@example.com" }, { city: "x".repeat(101) }]) {
     assert.equal(validateAuditRequest(payload(override)), null);
   }
 });
 
-test("Terms agreement is required independently of optional SMS consent", () => {
-  for (const smsConsent of [true, false]) {
-    for (const termsAccepted of [false, undefined, "true", "on", 1]) {
-      assert.equal(validateAuditRequest(payload({ smsConsent, termsAccepted })), null);
-    }
-    assert.ok(validateAuditRequest(payload({ smsConsent, termsAccepted: true })));
+test("Terms agreement is required", () => {
+  for (const termsAccepted of [false, undefined, "true", "on", 1]) {
+    assert.equal(validateAuditRequest(payload({ termsAccepted })), null);
   }
+  assert.ok(validateAuditRequest(payload({ termsAccepted: true })));
 });
 
 test("email keeps consent evidence and a fixed recipient", () => {
@@ -47,17 +44,13 @@ test("email keeps consent evidence and a fixed recipient", () => {
   const email = buildAuditEmail(data);
   assert.deepEqual(email.to, ["brett@dreki-solutions.ai"]);
   assert.equal(email.reply_to, "avery@example.com");
-  assert.match(email.text, /NO — do not text/);
-  assert.match(email.text, /Consent wording version: 2026-10-10\.5/);
+  assert.doesNotMatch(email.text, /text message|SMS|HELP|STOP|opted in/i);
   assert.match(email.text, /Terms and Privacy Policy agreement: YES — agreed/);
   assert.match(email.text, /Terms version: 2026-10-10\.4/);
   assert.match(email.text, /Privacy Policy version: 2026-10-26\.1/);
   assert.match(email.text, /Terms: https:\/\/www\.dreki-solutions\.ai\/terms/);
-  assert.match(email.text, /Msg & data rates may apply/);
-  assert.match(email.text, /Reply HELP for help\. Reply STOP to opt out\./);
   assert.match(email.text, /City: Miami/);
   assert.match(email.text, /State: Florida/);
-  assert.match(buildAuditEmail({ ...data, smsConsent: true }).text, /YES — opted in/);
 });
 
 test("delivery requires provider acceptance and uses stable retry keys", async (t) => {

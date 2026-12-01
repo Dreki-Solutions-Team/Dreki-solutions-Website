@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { SMS_PURPOSE, SMS_DISCLOSURES, SMS_HELP, SMS_STOP, SMS_OPTIONAL, US_STATES } from "@/lib/audit/content";
+import { US_STATES } from "@/lib/audit/content";
 import styles from "./audit.module.css";
 
 export default function AuditForm() {
@@ -30,7 +30,6 @@ export default function AuditForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...fields,
-          smsConsent: values.get("smsConsent") === "on",
           termsAccepted: values.get("termsAccepted") === "on",
           submissionId: submission.current.id,
           elapsedMs: started.current ? Date.now() - started.current : 0,
@@ -71,7 +70,7 @@ export default function AuditForm() {
           <div className={styles.cardHeading}>
             <h2 id="audit-form-title">Request your free audit.</h2>
             <p>Brett will follow up by email to confirm your details and discuss the audit. No purchase required.</p>
-            <p>All fields are required. Text-message consent is optional.</p>
+            <p>All fields are required.</p>
           </div>
           <form onSubmit={submit} onFocus={() => { started.current ??= Date.now(); }} className={styles.form}>
             <fieldset disabled={status === "sending"} className={styles.fields}>
@@ -91,10 +90,6 @@ export default function AuditForm() {
               <div className={styles.honeypot} aria-hidden="true">
                 <label>Leave this empty<input name="website" type="url" tabIndex={-1} autoComplete="url" /></label>
               </div>
-              <label className={styles.consent}>
-                <input type="checkbox" name="smsConsent" />
-                <span>{SMS_PURPOSE} {SMS_DISCLOSURES} <strong>{SMS_HELP}</strong> <strong>{SMS_STOP}</strong> {SMS_OPTIONAL}</span>
-              </label>
               <div className={styles.legalAgreement}>
                 <input id="audit-terms" type="checkbox" name="termsAccepted" required aria-labelledby="audit-terms-label" />
                 <label htmlFor="audit-terms" id="audit-terms-label">I agree to the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. <span className={styles.required}>(Required)</span></label>

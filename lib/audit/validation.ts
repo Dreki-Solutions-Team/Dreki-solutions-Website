@@ -9,7 +9,6 @@ export interface AuditRequest {
   city: string;
   state: string;
   phone: string;
-  smsConsent: boolean;
   termsAccepted: boolean;
 }
 
@@ -31,7 +30,6 @@ export function validateAuditRequest(input: unknown): AuditRequest | null {
     city: text("city", 100),
     state: text("state", 32),
     phone: text("phone", 40),
-    smsConsent: raw.smsConsent === true,
     termsAccepted: raw.termsAccepted === true,
   };
   const digits = data.phone.replace(/\D/gu, "");
@@ -41,7 +39,6 @@ export function validateAuditRequest(input: unknown): AuditRequest | null {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(data.email) ||
     !US_STATES.some((state) => state === data.state) ||
     !/^\+?[\d\s().-]+$/u.test(data.phone) || digits.length < 10 || digits.length > 15 ||
-    typeof raw.smsConsent !== "boolean" ||
     raw.termsAccepted !== true ||
     raw.website !== "" ||
     typeof raw.elapsedMs !== "number" || !Number.isFinite(raw.elapsedMs) || raw.elapsedMs < 2_000

@@ -539,7 +539,6 @@ test("renders the four offers in order, real audit fields, and honest unpublishe
     "city",
     "state",
     "termsAccepted",
-    "smsConsent",
   ]) {
     assert.ok(
       [...tagsNamed(markup, "input"), ...tagsNamed(markup, "select")].some(
@@ -548,6 +547,13 @@ test("renders the four offers in order, real audit fields, and honest unpublishe
       `missing audit field ${name}`,
     );
   }
+  assert.equal(
+    [...tagsNamed(markup, "input"), ...tagsNamed(markup, "select")].some(
+      (tag) => attributesFor(tag).get("name") === "smsConsent",
+    ),
+    false,
+    "smsConsent must stay off the audit form",
+  );
   const journal = articleBlocksWithClass(markup, "forge-journal-card");
   assert.equal(journal.length, journalTopics.length);
   for (const topic of journalTopics) {
@@ -784,37 +790,17 @@ test("keeps unsupported claims and retired product names out of public copy", as
   }
 });
 
-test("audit opt-in displays disclosures and separates SMS from required policy agreement", async () => {
+test("audit terms stay required and texting consent stays off the public pages", async () => {
   const markup = visibleMarkup((await fetchBuilt("/free-audit")).body);
-  const text = textContent(markup);
-  for (const phrase of [
-    "opt-in confirmations",
-    "appointment reminders",
-    "order and waitlist updates",
-    "client project updates",
-    "No marketing or promotional texts.",
-    "Message frequency varies.",
-    "Msg & data rates may apply.",
-    "Reply HELP for help.",
-    "Reply STOP to opt out.",
-    "Consent is optional and not a condition of purchase.",
-  ]) {
-    assert.ok(text.includes(phrase), `Missing audit disclosure: ${phrase}`);
-  }
-  const inputs = tagsNamed(markup, "input").map(attributesFor);
-  const sms = inputs.find((attrs) => attrs.get("name") === "smsConsent");
-  const terms = inputs.find((attrs) => attrs.get("name") === "termsAccepted");
-  assert.equal(sms.get("type"), "checkbox");
-  assert.equal(terms.get("type"), "checkbox");
-  const smsTag = tagsNamed(markup, "input").find((tag) =>
-    tag.includes('name="smsConsent"'),
-  );
   const termsTag = tagsNamed(markup, "input").find((tag) =>
     tag.includes('name="termsAccepted"'),
   );
-  assert.doesNotMatch(smsTag, /\b(?:required|checked)(?:[\s=>])/);
   assert.match(termsTag, /\brequired(?:[\s=>])/);
   assert.doesNotMatch(termsTag, /\bchecked(?:[\s=>])/);
+  assert.equal(
+    tagsNamed(markup, "input").some((tag) => tag.includes('name="smsConsent"')),
+    false,
+  );
   for (const href of ["/terms", "/privacy"]) {
     assert.ok(
       tagsNamed(markup, "a")
@@ -824,6 +810,26 @@ test("audit opt-in displays disclosures and separates SMS from required policy a
             attrs.get("href") === href && attrs.get("target") === "_blank",
         ),
     );
+  }
+
+  const banned = [
+    "smsconsent",
+    "text message",
+    "text messages",
+    "text-message",
+    "sms opt-in",
+    "reply help",
+    "reply stop",
+    "msg & data rates",
+    "message frequency",
+    "opt out",
+    "service texts",
+  ];
+  for (const path of ["/", "/free-audit", "/privacy", "/terms"]) {
+    const page = textContent(visibleMarkup((await fetchBuilt(path)).body)).toLowerCase();
+    for (const phrase of banned) {
+      assert.equal(page.includes(phrase), false, `${path} contains ${phrase}`);
+    }
   }
 });
 

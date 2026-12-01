@@ -46,7 +46,7 @@ export default function PrivacyPage() {
               When you subscribe, we store your email address, signup date, and
               the consent wording you accepted. We use this information for the
               email newsletter you requested. Newsletter consent is separate
-              from audit requests and text-message consent. To stop receiving
+              from audit requests. To stop receiving
               the newsletter or request removal, email{" "}
               <a href="mailto:brett@dreki-solutions.ai">
                 brett@dreki-solutions.ai
@@ -61,17 +61,14 @@ export default function PrivacyPage() {
           </section>
 
           <section aria-labelledby="privacy-audit-title">
-            <h2 id="privacy-audit-title">
-              Free audit requests and text messages
-            </h2>
+            <h2 id="privacy-audit-title">Free audit requests</h2>
             <p>
               For digital presence audit requests, we collect the owner&apos;s
               first and last name, email address, company name, city, state,
-              phone number, text-message consent choice, and Terms and Privacy
-              Policy agreement. Requests are sent through Resend to Dreki&apos;s
-              business inbox so we can review and respond. We retain the consent
-              wording, choice, request identifier, and email receipt time with
-              the request. See the{" "}
+              phone number, and Terms and Privacy Policy agreement. Requests
+              are sent through Resend to Dreki&apos;s business inbox so we can
+              review and respond. We retain the agreement wording, request
+              identifier, and email receipt time with the request. See the{" "}
               <a
                 href="https://resend.com/legal/privacy-policy"
                 target="_blank"
@@ -80,34 +77,6 @@ export default function PrivacyPage() {
                 Resend Privacy Policy
               </a>
               .
-            </p>
-            <p>
-              Text-message consent is optional. Providing a phone number alone
-              does not authorize text messages. If you opt in, Dreki Solutions
-              LLC may send service texts: opt-in confirmations, appointment
-              reminders, order and waitlist updates, and status updates on
-              client projects in production. No marketing or promotional texts
-              are sent through this program. Message frequency varies. Msg &amp;
-              data rates may apply. Reply HELP for help. Reply STOP to opt out,
-              or email brett@dreki-solutions.ai. Consent is not a condition of
-              purchase. Mobile information and text-message opt-in data will not
-              be shared with third parties or affiliates for marketing or
-              promotional purposes. Service providers may process this
-              information only to help deliver our services.
-            </p>
-            <p>
-              We do not sell or share your SMS opt-in data or personal
-              information with third parties for marketing purposes.
-            </p>
-            <p>
-              Text-message opt-in data and consent are excluded from all other
-              sharing described in this policy.
-            </p>
-            <p>
-              Agreeing to our Terms and Privacy Policy does not authorize text
-              messages. Text-message consent is collected separately. Read our{" "}
-              <a href="/terms">Terms and Conditions</a> for the messaging
-              program details.
             </p>
           </section>
 
