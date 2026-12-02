@@ -1,6 +1,6 @@
 # Dreki Editorial
 
-Open `/admin/blog`. Only **brett@dreki-solutions.ai** can sign in. There is no
+Open `/admin/blog`. Only **brett@dreki-solutions.com** can sign in. There is no
 public account registration. Hosted sign-in uses a single-use email link that
 expires after 10 minutes. Sessions expire after eight hours.
 

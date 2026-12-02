@@ -39,17 +39,17 @@ export default function AuditForm() {
       const result = await response.json();
       if (!response.ok || result.ok !== true) {
         throw new Error(response.status === 429
-          ? "Too many attempts. Please wait 10 minutes or email brett@dreki-solutions.ai."
+          ? "Too many attempts. Please wait 10 minutes or email brett@dreki-solutions.com."
           : response.status === 400
             ? "Please check every required field, wait a moment, and try again."
-            : "We couldn’t send your request. Your details are still here. Please try again or email brett@dreki-solutions.ai.");
+            : "We couldn’t send your request. Your details are still here. Please try again or email brett@dreki-solutions.com.");
       }
       setStatus("success");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error && error.name === "Error"
         ? error.message
-        : "Delivery could not be confirmed. Please try again or email brett@dreki-solutions.ai.");
+        : "Delivery could not be confirmed. Please try again or email brett@dreki-solutions.com.");
     } finally {
       locked.current = false;
       requestAnimationFrame(() => statusRef.current?.focus());
@@ -96,8 +96,8 @@ export default function AuditForm() {
               </div>
               <button className="button button-primary" type="submit">{status === "sending" ? "Sending your request…" : "Start with a free audit"}<span aria-hidden="true">↗</span></button>
             </fieldset>
-            {status === "error" && <div ref={statusRef} tabIndex={-1} role="alert" className={styles.error}>{message} <a href="mailto:brett@dreki-solutions.ai?subject=Free%20digital%20presence%20audit%20request">Email Dreki</a></div>}
-            <noscript><p>Please enable JavaScript to submit this form, or <a href="mailto:brett@dreki-solutions.ai?subject=Free%20digital%20presence%20audit%20request">request your audit by email</a>.</p></noscript>
+            {status === "error" && <div ref={statusRef} tabIndex={-1} role="alert" className={styles.error}>{message} <a href="mailto:brett@dreki-solutions.com?subject=Free%20digital%20presence%20audit%20request">Email Dreki</a></div>}
+            <noscript><p>Please enable JavaScript to submit this form, or <a href="mailto:brett@dreki-solutions.com?subject=Free%20digital%20presence%20audit%20request">request your audit by email</a>.</p></noscript>
           </form>
         </>
       )}

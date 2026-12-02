@@ -71,7 +71,7 @@ export default function BlogEditor({
         const value = await session.json();
         if (
           !stopped &&
-          value?.user?.email === "brett@dreki-solutions.ai" &&
+          value?.user?.email === "brett@dreki-solutions.com" &&
           value.user.emailVerified
         ) {
           const response = await fetch("/api/editor/posts", {
@@ -111,7 +111,7 @@ export default function BlogEditor({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: "brett@dreki-solutions.ai",
+          email: "brett@dreki-solutions.com",
           callbackURL: "/admin/blog",
         }),
       });
@@ -277,7 +277,7 @@ export default function BlogEditor({
           <form onSubmit={signIn}>
             <label>
               Owner email
-              <input type="email" value="brett@dreki-solutions.ai" readOnly />
+              <input type="email" value="brett@dreki-solutions.com" readOnly />
             </label>
             <button className="editor-primary" disabled={busy}>
               {busy

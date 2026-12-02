@@ -42,7 +42,7 @@ test("Terms agreement is required", () => {
 test("email keeps consent evidence and a fixed recipient", () => {
   const data = validateAuditRequest(payload());
   const email = buildAuditEmail(data);
-  assert.deepEqual(email.to, ["brett@dreki-solutions.ai"]);
+  assert.deepEqual(email.to, ["brett@dreki-solutions.com"]);
   assert.equal(email.reply_to, "avery@example.com");
   assert.doesNotMatch(email.text, /text message|SMS|HELP|STOP|opted in/i);
   assert.match(email.text, /Terms and Privacy Policy agreement: YES — agreed/);

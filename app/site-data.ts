@@ -1,5 +1,5 @@
 export const contact = {
-  email: "brett@dreki-solutions.ai",
+  email: "brett@dreki-solutions.com",
   phoneDisplay: "(517) 215-7573",
   phoneHref: "tel:+15172157573",
 } as const;
@@ -12,7 +12,7 @@ export const navigation = [
 ] as const;
 
 export const consultationMailto =
-  "mailto:brett@dreki-solutions.ai?subject=Call%20request&body=Business%20name%3A%0D%0AWebsite%3A%0D%0AWhat%20you%20want%20help%20with%3A%0D%0APreferred%20contact%20method%3A%0D%0A";
+  "mailto:brett@dreki-solutions.com?subject=Call%20request&body=Business%20name%3A%0D%0AWebsite%3A%0D%0AWhat%20you%20want%20help%20with%3A%0D%0APreferred%20contact%20method%3A%0D%0A";
 
 // TODO: prices from offer ladder, pending Brett's approval
 // Null stays off the page. Do not render a setup fee, a one-time fix price,

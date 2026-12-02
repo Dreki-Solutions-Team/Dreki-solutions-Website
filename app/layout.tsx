@@ -66,7 +66,7 @@ const structuredData = {
       name: siteConfig.legalName,
       url: absoluteUrl("/"),
       logo: absoluteUrl("/brand/dreki-icon-1024.webp"),
-      email: "brett@dreki-solutions.ai",
+      email: "brett@dreki-solutions.com",
       telephone: "+1-517-215-7573",
       founder: { "@type": "Person", name: "Brett Moser" },
     },
@@ -78,7 +78,7 @@ const structuredData = {
       provider: {
         "@type": "Organization",
         name: siteConfig.legalName,
-        email: "brett@dreki-solutions.ai",
+        email: "brett@dreki-solutions.com",
       },
     },
   ],

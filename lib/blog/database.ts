@@ -1,7 +1,7 @@
 import pg from "pg";
 import type { DatabaseSync } from "node:sqlite";
 
-export const OWNER_EMAIL = "brett@dreki-solutions.ai";
+export const OWNER_EMAIL = "brett@dreki-solutions.com";
 export const localEditor = () =>
   process.env.BLOG_LOCAL_DEV === "true" &&
   process.env.NODE_ENV !== "production" &&

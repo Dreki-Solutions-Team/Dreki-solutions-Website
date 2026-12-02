@@ -1,7 +1,7 @@
 import { TERMS_AGREEMENT, TERMS_VERSION, PRIVACY_VERSION } from "./content.ts";
 import type { AuditRequest } from "./validation.ts";
 
-export const AUDIT_RECIPIENT = "brett@dreki-solutions.ai";
+export const AUDIT_RECIPIENT = "brett@dreki-solutions.com";
 
 export function isAuditDeliveryConfigured() {
   return Boolean(process.env.RESEND_API_KEY?.trim() && process.env.AUDIT_FROM_EMAIL?.trim());

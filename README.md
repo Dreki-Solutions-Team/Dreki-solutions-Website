@@ -26,7 +26,7 @@ Web Analytics uses `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` when configured.
 `/free-audit` collects owner first/last name, email, company, city, state,
 required phone, optional unchecked SMS consent, and a separate required,
 unchecked Terms and Privacy Policy agreement. `/api/audit-requests`
-sends requests only to `brett@dreki-solutions.ai` using Resend. Configure
+sends requests only to `brett@dreki-solutions.com` using Resend. Configure
 server-only `RESEND_API_KEY` and `AUDIT_FROM_EMAIL` (a verified Resend sender).
 Success appears only after Resend accepts an email with a message ID.
 This form does not enroll contacts in an SMS service or send any texts.

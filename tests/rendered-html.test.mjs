@@ -353,8 +353,8 @@ test("publishes branded social titles, a US service, and dated sitemap entries",
   );
   assert.equal(service.name, "Social media marketing");
   assert.equal(service.areaServed, "US");
-  assert.equal(service.provider.email, "brett@dreki-solutions.ai");
-  assert.equal(organization.email, "brett@dreki-solutions.ai");
+  assert.equal(service.provider.email, "brett@dreki-solutions.com");
+  assert.equal(organization.email, "brett@dreki-solutions.com");
   assert.equal("offers" in service, false);
   assert.equal(JSON.stringify(service).includes("price"), false);
 
@@ -436,9 +436,9 @@ test("renders exact contact details and preserves the complete governed lead for
   );
 
   assert.ok(hrefs.includes("tel:+15172157573"));
-  assert.ok(hrefs.includes("mailto:brett@dreki-solutions.ai"));
+  assert.ok(hrefs.includes("mailto:brett@dreki-solutions.com"));
   assert.match(text, /\(517\) 215-7573/);
-  assert.match(text, /brett@dreki-solutions\.ai/);
+  assert.match(text, /brett@dreki-solutions\.com/);
 
   const sourceFieldNames = [
     ...tagsNamed(leadFormSource, "input"),
@@ -496,7 +496,7 @@ test("renders exact contact details and preserves the complete governed lead for
     assert.match(text, /Dreki will arrange the call directly\./i);
     assert.ok(
       hrefs.includes(
-        "mailto:brett@dreki-solutions.ai?subject=Call%20request",
+        "mailto:brett@dreki-solutions.com?subject=Call%20request",
       ),
       "unconfigured lead capture must retain a direct request path",
     );

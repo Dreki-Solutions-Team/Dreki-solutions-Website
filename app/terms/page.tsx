@@ -23,7 +23,7 @@ export default function TermsPage() {
           <section aria-labelledby="terms-use">
             <h2 id="terms-use">Website use</h2>
             <p>Do not submit false information, impersonate others, abuse the form, or interfere with the website. Dreki&apos;s original website content, branding, and demonstration materials remain the property of Dreki Solutions LLC unless otherwise identified.</p>
-            <p>We may update these terms and will identify the effective date on this page. Questions about these terms can be sent to <a href="mailto:brett@dreki-solutions.ai">brett@dreki-solutions.ai</a>.</p>
+            <p>We may update these terms and will identify the effective date on this page. Questions about these terms can be sent to <a href="mailto:brett@dreki-solutions.com">brett@dreki-solutions.com</a>.</p>
           </section>
         </article>
       </section>

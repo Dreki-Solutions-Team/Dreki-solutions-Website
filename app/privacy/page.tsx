@@ -48,8 +48,8 @@ export default function PrivacyPage() {
               email newsletter you requested. Newsletter consent is separate
               from audit requests. To stop receiving
               the newsletter or request removal, email{" "}
-              <a href="mailto:brett@dreki-solutions.ai">
-                brett@dreki-solutions.ai
+              <a href="mailto:brett@dreki-solutions.com">
+                brett@dreki-solutions.com
               </a>
               .
             </p>
@@ -202,8 +202,8 @@ export default function PrivacyPage() {
           <section aria-labelledby="privacy-contact-title">
             <h2 id="privacy-contact-title">Contact</h2>
             <p>
-              <a href="mailto:brett@dreki-solutions.ai">
-                brett@dreki-solutions.ai
+              <a href="mailto:brett@dreki-solutions.com">
+                brett@dreki-solutions.com
               </a>
             </p>
           </section>
