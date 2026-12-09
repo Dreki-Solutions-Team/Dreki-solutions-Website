@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <article className="legal-document">
           <p className="eyebrow">Dreki Solutions LLC</p>
           <h1 id="privacy-title">Privacy Policy</h1>
-          <p className="legal-effective">Effective: October 26, 2026</p>
+          <p className="legal-effective">Effective: December 8, 2026</p>
 
           <p>
             Dreki Solutions LLC (&quot;we,&quot; &quot;us&quot;) operates
@@ -40,23 +40,55 @@ export default function PrivacyPage() {
             </p>
           </section>
 
-          <section aria-labelledby="privacy-newsletter-title">
-            <h2 id="privacy-newsletter-title">Dreki Dispatch newsletter</h2>
+          <section aria-labelledby="privacy-roadmap-title">
+            <h2 id="privacy-roadmap-title">Free ad roadmap survey</h2>
             <p>
-              When you subscribe, we store your email address, signup date, and
-              the consent wording you accepted. We use this information for the
-              email newsletter you requested. Newsletter consent is separate
-              from audit requests and text-message consent. To stop receiving
-              the newsletter or request removal, email{" "}
+              When you request a free 90-day ad roadmap, we collect your first
+              name, business name, email address, website, and your survey
+              answers. Answers may include what you make, how you find
+              customers, your monthly revenue range, average order, margin, ad
+              budget, what you have tried, and anything else you choose to tell
+              us. We also record your consent choices and when you gave them.
+            </p>
+            <p>
+              We use this information to build your roadmap, email it to you,
+              follow up about our services, and improve the roadmap. Your
+              answers are processed by Anthropic&apos;s Claude AI model to draft
+              the roadmap, and Brett Moser reviews every roadmap before it is
+              sent. Under Anthropic&apos;s commercial terms, Anthropic may not
+              train its models on this content. We do not sell your survey
+              answers or share them with other businesses for their marketing.
+            </p>
+            <p>
+              The roadmap survey does not collect phone numbers or send text
+              messages.
+            </p>
+          </section>
+
+          <section aria-labelledby="privacy-newsletter-title">
+            <h2 id="privacy-newsletter-title">Marketing emails</h2>
+            <p>
+              If you check the email consent box on the roadmap survey or
+              subscribe to the Dreki Dispatch newsletter, we may send you
+              marketing emails about our services, tips, and offers. We store
+              your email address, signup date, and the consent wording you
+              accepted. Email consent is separate from audit requests and
+              text-message consent.
+            </p>
+            <p>
+              Every marketing email includes our postal address and a link to
+              unsubscribe. You can also unsubscribe by emailing{" "}
               <a href="mailto:brett@dreki-solutions.ai">
                 brett@dreki-solutions.ai
               </a>
-              .
+              . We honor unsubscribe requests within 10 business days.
+              Unsubscribing from marketing emails does not stop emails needed to
+              deliver a roadmap or service you requested.
             </p>
             <p>
               The private editorial area uses essential session cookies to
-              verify the owner&apos;s sign-in. Draft articles and the newsletter
-              subscriber list are accessible only to the signed-in owner.
+              verify the owner&apos;s sign-in. Draft articles and the subscriber
+              list are accessible only to the signed-in owner.
             </p>
           </section>
 
@@ -112,7 +144,7 @@ export default function PrivacyPage() {
           </section>
 
           <section aria-labelledby="privacy-processors-title">
-            <h2 id="privacy-processors-title">Form service providers</h2>
+            <h2 id="privacy-processors-title">Service providers</h2>
             <p>
               Dreki uses HubSpot to receive and manage online inquiries. HubSpot
               processes submitted information on Dreki&apos;s behalf. Review the{" "}
@@ -122,6 +154,42 @@ export default function PrivacyPage() {
                 target="_blank"
               >
                 HubSpot Privacy Policy
+              </a>
+              .
+            </p>
+            <p>
+              Dreki uses Anthropic&apos;s Claude AI model to draft roadmaps from
+              survey answers. Review the{" "}
+              <a
+                href="https://www.anthropic.com/legal/commercial-terms"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Anthropic Commercial Terms
+              </a>
+              .
+            </p>
+            <p>
+              Dreki uses ClickUp to store and manage roadmap survey answers.
+              ClickUp processes this information on Dreki&apos;s behalf. Review
+              the{" "}
+              <a
+                href="https://clickup.com/terms/privacy"
+                rel="noreferrer"
+                target="_blank"
+              >
+                ClickUp Privacy Policy
+              </a>
+              .
+            </p>
+            <p>
+              Dreki uses Gmail to send roadmaps and marketing emails. Review the{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Google Privacy Policy
               </a>
               .
             </p>
@@ -160,7 +228,7 @@ export default function PrivacyPage() {
               When configured, Dreki uses Cloudflare Web Analytics for aggregate
               page-traffic and performance measurement. The service is designed
               without cookies or cross-site visitor tracking and does not
-              receive information entered in the inquiry form. Review the{" "}
+              receive information entered in our forms. Review the{" "}
               <a
                 href="https://www.cloudflare.com/policies/privacy/"
                 rel="noreferrer"
@@ -175,13 +243,14 @@ export default function PrivacyPage() {
           <section aria-labelledby="privacy-retention-title">
             <h2 id="privacy-retention-title">Retention and requests</h2>
             <p>
-              We keep inquiry and business records only as long as reasonably
-              needed to respond, manage a potential or active business
-              relationship, meet legal obligations, and resolve disputes. You
-              may ask to access, correct, or delete information you submitted by
-              using the contact address below. Some records may be retained when
-              required for legal, security, or legitimate business-record
-              purposes.
+              We keep inquiry, survey, and business records only as long as
+              reasonably needed to respond, deliver a roadmap, manage a
+              potential or active business relationship, meet legal
+              obligations, and resolve disputes. We keep a record of unsubscribe
+              requests so we do not email you again. You may ask to access,
+              correct, or delete information you submitted by using the contact
+              address below. Some records may be retained when required for
+              legal, security, or legitimate business-record purposes.
             </p>
           </section>
 

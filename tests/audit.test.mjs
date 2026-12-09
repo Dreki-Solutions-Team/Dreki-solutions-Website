@@ -50,8 +50,8 @@ test("email keeps consent evidence and a fixed recipient", () => {
   assert.match(email.text, /NO — do not text/);
   assert.match(email.text, /Consent wording version: 2026-10-10\.5/);
   assert.match(email.text, /Terms and Privacy Policy agreement: YES — agreed/);
-  assert.match(email.text, /Terms version: 2026-10-10\.4/);
-  assert.match(email.text, /Privacy Policy version: 2026-10-26\.1/);
+  assert.match(email.text, /Terms version: 2026-12-08\.1/);
+  assert.match(email.text, /Privacy Policy version: 2026-12-08\.1/);
   assert.match(email.text, /Terms: https:\/\/www\.dreki-solutions\.ai\/terms/);
   assert.match(email.text, /Msg & data rates may apply/);
   assert.match(email.text, /Reply HELP for help\. Reply STOP to opt out\./);
