@@ -3,6 +3,7 @@ import { createHmac, createHash, timingSafeEqual } from "node:crypto";
 import {
   BILLING_SCOPE,
   BILLING_TERMS,
+  COMMITMENT_TERMS,
   billingOffers,
   offerKey,
   type OfferKey,
@@ -40,6 +41,14 @@ export function commitmentEnd(start: number) {
   ).getUTCDate();
   date.setUTCDate(Math.min(day, lastDay));
   return Math.floor(date.getTime() / 1000);
+}
+
+// Only subscriptions sold under the three-month terms (or already locked) keep a
+// commitment. Anything sold under later terms is month to month.
+export function requiresCommitment(sub: Stripe.Subscription) {
+  if (sub.metadata.commitment_end) return true;
+  const terms = sub.metadata.terms;
+  return !terms || terms === COMMITMENT_TERMS;
 }
 
 export function managedSubscription(sub: Stripe.Subscription) {
@@ -118,7 +127,7 @@ export async function createServiceCheckout(
         ...(key === "social-media-marketing" ? { submit: { message: "Your selected monthly content: " + (choice === "static" ? "30 static ad posts." : "20 posts and 8 videos.") } } : {}),
         terms_of_service_acceptance: {
           message: offer.monthly
-            ? "I agree to Dreki’s [service terms](https://www.dreki-solutions.ai/terms#terms-paid-services): $1,000/month, three-month minimum ($3,000 before applicable tax), then month to month. Cancellation requests: https://www.dreki-solutions.ai/billing."
+            ? "I agree to Dreki’s [service terms](https://www.dreki-solutions.ai/terms#terms-paid-services): $1,000/month, month to month, no minimum. Cancellation takes effect at the end of the current paid month. Cancellation requests: https://www.dreki-solutions.ai/billing."
             : "I agree to Dreki’s [service terms](https://www.dreki-solutions.ai/terms#terms-paid-services).",
         },
       },
@@ -128,7 +137,7 @@ export async function createServiceCheckout(
             subscription_data: {
               metadata,
               description:
-                offer.name + ": three-month commitment, then month to month.",
+                offer.name + ": month to month, no minimum.",
             },
           }
         : { payment_intent_data: { metadata } }),
@@ -148,6 +157,7 @@ export async function ensureCommitment(
 ) {
   if (
     !managedSubscription(sub) ||
+    !requiresCommitment(sub) ||
     !["active", "incomplete", "past_due", "trialing"].includes(sub.status)
   )
     return null;
@@ -230,10 +240,11 @@ export async function cancelManagedSubscription(
   if (!managedSubscription(sub))
     throw new Error("This subscription is not managed by Dreki’s website.");
   if (sub.status === "canceled") return { canceled: true, end: sub.ended_at };
-  const term = await ensureCommitment(stripe, sub, now);
-  if (!term) throw new Error("Billing needs owner review.");
+  const committed = requiresCommitment(sub);
+  const term = committed ? await ensureCommitment(stripe, sub, now) : null;
+  if (committed && !term) throw new Error("Billing needs owner review.");
   // Keep the locked phase intact: cancel at its end, never shorten it.
-  if (now < term) {
+  if (term && now < term) {
     const fresh = sub.schedule
       ? sub
       : await stripe.subscriptions.retrieve(sub.id);

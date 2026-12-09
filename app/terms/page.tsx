@@ -77,7 +77,7 @@ export default function TermsPage() {
             aria-labelledby="terms-services-title"
           >
             <h2 id="terms-services-title">
-              Paid services and monthly commitments
+              Paid services and monthly subscriptions
             </h2>
             <p>
               The business brand kit is $1,500 one time for a logo, colors,
@@ -88,10 +88,10 @@ export default function TermsPage() {
             </p>
             <p>
               Social media marketing and the monthly content retainer are each
-              $1,000 per month, billed monthly in advance. Each has an initial
-              three-month commitment: three monthly payments, totaling $3,000
-              before applicable tax. After the first three months, each
-              subscription renews month to month until canceled.
+              $1,000 per month, billed monthly in advance, month to month with
+              no minimum commitment. Each subscription renews monthly until
+              canceled. Subscriptions purchased before December 8, 2026 keep
+              the three-month commitment agreed at checkout.
             </p>
             <p>
               For social media marketing, choose one monthly option at checkout:
@@ -101,9 +101,10 @@ export default function TermsPage() {
             <p>
               You may request cancellation at any time through{" "}
               <Link href="/billing">Manage billing</Link>. Cancellation takes
-              effect no earlier than the end of the initial three-month
-              commitment; after that, it takes effect at the end of the current
-              paid monthly period. The confirmation shows your scheduled end
+              effect at the end of the current paid monthly period, or, for a
+              subscription with an earlier three-month commitment, no earlier
+              than the end of that commitment. The confirmation shows your
+              scheduled end
               date. Service and monthly billing continue until that date. For
               help, email{" "}
               <a href="mailto:brett@dreki-solutions.ai">
@@ -113,8 +114,7 @@ export default function TermsPage() {
             </p>
             <p>
               Stripe handles payment details. Applicable tax is displayed before
-              payment. Checkout requires your agreement to these terms and the
-              monthly commitment where applicable. An unpaid or failed payment
+              payment. Checkout requires your agreement to these terms. An unpaid or failed payment
               does not by itself cancel the subscription or settle outstanding
               invoices.
             </p>

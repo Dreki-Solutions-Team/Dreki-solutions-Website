@@ -76,7 +76,7 @@ export async function POST(request: Request) {
         "Your Dreki billing link",
         "Use the links below to review and request cancellation. Opening a link does not cancel anything. Links expire in 24 hours.\n\n" +
           links.join("\n\n") +
-          "\n\nYour three-month commitment remains in place. After that, cancellation takes effect at the end of your paid monthly period. If you did not request this email, ignore it.\nQuestions: brett@dreki-solutions.ai",
+          "\n\nCancellation takes effect at the end of your current paid monthly period. If your subscription was bought with a three-month commitment, that commitment stays in place until it ends. If you did not request this email, ignore it.\nQuestions: brett@dreki-solutions.ai",
         "billing-access/" + randomUUID(),
       );
     return reply({

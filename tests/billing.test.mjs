@@ -1,8 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import Stripe from "stripe";
-import { BILLING_SCOPE, billingOffers } from "../lib/billing/catalog.ts";
 import {
+  BILLING_SCOPE,
+  BILLING_TERMS,
+  COMMITMENT_TERMS,
+  billingOffers,
+} from "../lib/billing/catalog.ts";
+import {
+  requiresCommitment,
   cancellationToken,
   readCancellationToken,
   commitmentEnd,
@@ -155,6 +161,43 @@ test("recovery preserves the original commitment end when a schedule is missing"
   await ensureCommitment(stripe, stripe.sub, start + 86400 * 40);
   assert.equal(stripe.schedule.phases[0].end_date, end);
 });
+test("subscriptions sold under current terms have no minimum and never get a schedule", async () => {
+  const sub = subscription({
+    metadata: {
+      integration: BILLING_SCOPE,
+      offer: "social-media-marketing",
+      terms: BILLING_TERMS,
+    },
+  });
+  assert.equal(requiresCommitment(sub), false);
+  const stripe = fakeStripe(sub);
+  assert.equal(await ensureCommitment(stripe, sub, start), null);
+  assert.equal(stripe.calls.length, 0);
+  const result = await cancelManagedSubscription(stripe, sub, start + 86400);
+  assert.equal(result.end, at("2026-12-21T17:00:00Z"));
+  assert.equal(sub.cancel_at_period_end, true);
+  assert.equal(
+    stripe.calls.some((c) => c[0] === "create" || c[0] === "schedule"),
+    false,
+  );
+});
+test("subscriptions sold under the three-month terms keep their commitment", () => {
+  for (const metadata of [
+    { integration: BILLING_SCOPE, offer: "social-media-marketing" },
+    {
+      integration: BILLING_SCOPE,
+      offer: "social-media-marketing",
+      terms: COMMITMENT_TERMS,
+    },
+    {
+      integration: BILLING_SCOPE,
+      offer: "social-media-marketing",
+      terms: BILLING_TERMS,
+      commitment_end: String(end),
+    },
+  ])
+    assert.equal(requiresCommitment(subscription({ metadata })), true);
+});
 test("cancellation tokens reject tampering, expiry, other secrets and malformed data", () => {
   const secret = "test signing secret ".repeat(4),
     now = Date.now();
@@ -221,6 +264,15 @@ test("checkout enforces catalogue amount, term consent, fixed quantity, option c
   assert.equal(p.subscription_data.metadata.content_option, "mixed");
   assert.match(p.custom_text.submit.message, /20 posts and 8 videos/);
   assert.equal(p.subscription_data.metadata.offer, "social-media-marketing");
+  assert.equal(p.subscription_data.metadata.terms, BILLING_TERMS);
+  assert.match(
+    p.custom_text.terms_of_service_acceptance.message,
+    /month to month, no minimum/,
+  );
+  assert.doesNotMatch(
+    p.custom_text.terms_of_service_acceptance.message,
+    /three-month/,
+  );
   assert.equal(Object.hasOwn(p, "payment_method_types"), false);
   stripe.products.retrieve = async () => ({
     active: true,

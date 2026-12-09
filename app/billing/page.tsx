@@ -16,10 +16,10 @@ export default function BillingPage() {
             review and request cancellation.
           </p>
           <p>
-            You can request cancellation at any time. Both monthly services have
-            a three-month minimum, then continue month to month. Cancellation
-            takes effect after that initial commitment or at the end of the
-            current paid monthly period, whichever is later.
+            You can request cancellation at any time. Monthly services are
+            month to month with no minimum. Cancellation takes effect at the
+            end of the current paid monthly period. Subscriptions bought under
+            an earlier three-month commitment keep that commitment.
           </p>
           <BillingForm />
           <p>

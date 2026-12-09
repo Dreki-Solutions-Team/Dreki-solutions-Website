@@ -60,7 +60,7 @@ export default function SocialMediaMarketingPage() {
             </h2>
             <div className="service-offer">
               <p className="service-price">
-                <strong>{servicePricing.monthlyContent}</strong> with a{" "}
+                <strong>{servicePricing.monthlyContent}</strong>,{" "}
                 {servicePricing.minimumTerm}.
               </p>
               <p>

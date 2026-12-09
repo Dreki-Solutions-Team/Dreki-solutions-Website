@@ -91,7 +91,7 @@ export default function CheckoutForm({
             Privacy Policy
           </a>
           {service.monthly &&
-            ", including the three-month commitment and monthly renewal"}
+            ", including month-to-month renewal with no minimum"}
           .
         </span>
       </label>

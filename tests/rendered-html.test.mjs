@@ -414,7 +414,7 @@ test("homepage service offers match the approved service-page prices and monthly
       "30 static ad posts",
       "20 posts and 8 videos",
       "$1,000 a month",
-      "three-month minimum",
+      "no minimum",
     ])
       assert.ok(
         text.includes(expected),
@@ -432,7 +432,7 @@ test("homepage service offers match the approved service-page prices and monthly
       "$750 one time",
       "Monthly content retainer",
       "$1,000 a month",
-      "three-month minimum",
+      "no minimum",
     ])
       assert.ok(
         text.includes(expected),
@@ -730,9 +730,9 @@ test("service checkout exposes the approved choice and commitment without tracki
       const text = textContent(markup);
       assert.ok(text.includes("30 static ad posts"));
       assert.ok(text.includes("20 posts and 8 videos"));
-      assert.ok(text.includes("Three-month minimum"));
-      assert.ok(text.includes("$3,000"));
-      assert.ok(text.includes("Then renews monthly until canceled"));
+      assert.ok(text.includes("No minimum"));
+      assert.ok(!text.includes("$3,000"));
+      assert.ok(text.includes("month to month until canceled"));
       assert.match(
         markup,
         /type="radio"[^>]+required|type="radio"[^>]*required/,

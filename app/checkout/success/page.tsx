@@ -1,4 +1,4 @@
-import { stripeClient, objectId } from "@/lib/billing/stripe";
+import { stripeClient, objectId, requiresCommitment } from "@/lib/billing/stripe";
 import Link from "next/link";
 import { BILLING_SCOPE } from "@/lib/billing/catalog";
 import "../../service-pages.css";
@@ -26,7 +26,8 @@ export default async function SuccessPage({
         const sub = await stripe.subscriptions.retrieve(
           objectId(session.subscription)!,
         );
-        protectedTerm = Boolean(sub.metadata.commitment_end);
+        protectedTerm =
+          !requiresCommitment(sub) || Boolean(sub.metadata.commitment_end);
       }
     } catch {
       /* No customer information is exposed by this status page. */

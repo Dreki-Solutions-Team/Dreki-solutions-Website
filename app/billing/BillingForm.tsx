@@ -43,9 +43,9 @@ export default function BillingForm({ token }: { token?: string }) {
             onChange={(e) => setConfirm(e.target.checked)}
           />
           <span>
-            I want to cancel at the earliest allowed date: after my three-month
-            commitment, or at the end of my current paid monthly period if
-            later.
+            I want to cancel at the earliest allowed date: the end of my
+            current paid monthly period, or the end of my three-month
+            commitment if my subscription has one.
           </span>
         </label>
       ) : (
