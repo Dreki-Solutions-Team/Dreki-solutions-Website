@@ -36,7 +36,8 @@ export interface RoadmapRequest {
   businessName: string;
   email: string;
   ageConsent: true;
-  marketingConsent: true;
+  /** Optional marketing-tips box. False when unchecked or left out. */
+  marketingConsent: boolean;
   turnstileToken: string;
 }
 
@@ -187,7 +188,8 @@ export function validateRoadmapRequest(input: unknown): RoadmapRequest | null {
     !triedFailed || wontDo === null || anythingElse === null ||
     !firstName || !businessName || !email || !EMAIL.test(email) ||
     turnstileToken === null ||
-    raw.ageConsent !== true || raw.marketingConsent !== true ||
+    raw.ageConsent !== true ||
+    (raw.marketingConsent !== undefined && typeof raw.marketingConsent !== "boolean") ||
     raw.fax !== "" ||
     typeof raw.elapsedMs !== "number" || !Number.isFinite(raw.elapsedMs) ||
     raw.elapsedMs < 20_000
@@ -217,7 +219,7 @@ export function validateRoadmapRequest(input: unknown): RoadmapRequest | null {
     businessName,
     email,
     ageConsent: true,
-    marketingConsent: true,
+    marketingConsent: raw.marketingConsent === true,
     turnstileToken,
   };
 }

@@ -50,7 +50,8 @@ Important: if the consent screen's publishing status is **Testing**, Google issu
 - **Send**: moving the task to `Approved` fires the webhook. The site re-reads the task, sends one email from `ROADMAP_FROM_EMAIL`, comments the Gmail message id, tags `roadmap-sent`, and moves it to `Sent`. If Gmail did not confirm, the task goes to `Error` with the `roadmap-sending` tag kept so nothing resends by itself. Check the Sent folder, then remove the tag and re-approve to retry.
 - **Cron** (`/api/roadmap/worker`, every 5 minutes): drafts tasks still in `New` after 6 minutes, sends approvals the webhook missed after 10 minutes, and emails one reminder for each task that has sat in `Needs review` for 12 hours (tag `review-reminded`).
 - **Retry an Error**: fix the cause, then move the task to `New` (redraft) or `Approved` (send).
-- **Unsubscribe**: the email link and the one-click header both tag the task `unsubscribed`. A reply saying "unsubscribe" needs the tag added by hand within 10 business days. Exclude `unsubscribed` tasks from any future marketing send.
+- **Unsubscribe**: the email link and the one-click header both tag the task `unsubscribed`. A reply saying "unsubscribe" needs the tag added by hand within 10 business days.
+- **Marketing tips are opt-in.** On the last quiz screen only the first box (18 or older, makes marketing decisions) is required. The marketing-tips box is optional, and a maker who leaves it unchecked still gets their roadmap. Checking it adds the `tips-opt-in` tag; the consent record in the description shows either way. Send future marketing only to tasks tagged `tips-opt-in` and not tagged `unsubscribed`. The roadmap email itself still carries the unsubscribe link and postal address, because it ends with a call to book.
 
 ## Tuning
 

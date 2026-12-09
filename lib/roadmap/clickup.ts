@@ -23,6 +23,8 @@ export const TAG = {
   sent: "roadmap-sent",
   reminded: "review-reminded",
   unsubscribed: "unsubscribed",
+  /** Checked the optional marketing-tips box. Only these may get marketing. */
+  tipsOptIn: "tips-opt-in",
 } as const;
 
 export interface ClickUpField {

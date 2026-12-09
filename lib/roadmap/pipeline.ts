@@ -22,7 +22,12 @@ import { escapeHtml, renderRoadmapEmail, unsubscribeUrls } from "./email.ts";
 import { computeFacts, LEAK_RULES } from "./facts.ts";
 import { generateRoadmap, type MessagesClient } from "./generate.ts";
 import { GmailSendError, sendGmail, type OutgoingEmail } from "./gmail.ts";
-import { AGE_CONSENT_TEXT, MARKETING_CONSENT_TEXT, ROADMAP_QUESTIONS } from "./questions.ts";
+import {
+  AGE_CONSENT_TEXT,
+  DELIVERY_NOTICE_TEXT,
+  MARKETING_CONSENT_TEXT,
+  ROADMAP_QUESTIONS,
+} from "./questions.ts";
 import { isUnqualified, validateRoadmapRequest, type RoadmapRequest } from "./validation.ts";
 
 export const FROM_NAME = "Brett Moser";
@@ -55,6 +60,8 @@ export function createPipelineDeps(
 export interface ConsentRecord {
   ageConsent: { shown: string; value: boolean };
   marketingConsent: { shown: string; value: boolean };
+  /** The delivery line shown under the boxes, with the Privacy and Terms links. */
+  deliveryNotice: string;
   consentedAt: string;
   termsVersion: string;
   privacyVersion: string;
@@ -66,6 +73,7 @@ export function buildConsentRecord(request: RoadmapRequest, now: Date): ConsentR
   return {
     ageConsent: { shown: AGE_CONSENT_TEXT, value: request.ageConsent },
     marketingConsent: { shown: MARKETING_CONSENT_TEXT, value: request.marketingConsent },
+    deliveryNotice: DELIVERY_NOTICE_TEXT,
     consentedAt: now.toISOString(),
     termsVersion: TERMS_VERSION,
     privacyVersion: PRIVACY_VERSION,
@@ -125,8 +133,10 @@ export function buildTaskDescription(request: RoadmapRequest, consent: ConsentRe
     "## Answers",
     ...answerLines(request),
     "## Consent record",
-    `- Checkbox 1 shown: "${consent.ageConsent.shown}" Value: ${consent.ageConsent.value ? "checked" : "not checked"}`,
-    `- Checkbox 2 shown: "${consent.marketingConsent.shown}" Value: ${consent.marketingConsent.value ? "checked" : "not checked"}`,
+    `- Checkbox 1 (required) shown: "${consent.ageConsent.shown}" Value: ${consent.ageConsent.value ? "checked" : "not checked"}`,
+    `- Checkbox 2 (optional) shown: "${consent.marketingConsent.shown}" Value: ${consent.marketingConsent.value ? "checked" : "not checked"}`,
+    `- Marketing tips: ${consent.marketingConsent.value ? "yes, opted in (tag tips-opt-in)" : "no. Send the roadmap only, no marketing."}`,
+    `- Notice shown under the boxes: "${consent.deliveryNotice}"`,
     `- Recorded at (server, UTC): ${consent.consentedAt}`,
     `- Terms version: ${consent.termsVersion}`,
     `- Privacy version: ${consent.privacyVersion}`,
@@ -153,7 +163,8 @@ export function parseStoredRequest(task: ClickUpTask): RoadmapRequest | null {
       elapsedMs: Number.MAX_SAFE_INTEGER,
       turnstileToken: "",
       ageConsent: true,
-      marketingConsent: true,
+      // Keep what they chose. A retry must never turn a "no" into a "yes".
+      marketingConsent: parsed.answers.marketingConsent === true,
     });
   } catch {
     return null;
@@ -221,7 +232,10 @@ export async function submitRoadmap(deps: PipelineDeps, request: RoadmapRequest)
       name: taskName(request),
       markdown_content: description,
       status: STATUS.new,
-      tags: facts.unqualified ? [TAG.unqualified] : [],
+      tags: [
+        ...(facts.unqualified ? [TAG.unqualified] : []),
+        ...(request.marketingConsent ? [TAG.tipsOptIn] : []),
+      ],
       notify_all: false,
       custom_fields: mapCustomFields(fields, {
         "Product type": request.productType,

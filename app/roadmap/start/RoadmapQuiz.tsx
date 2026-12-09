@@ -6,7 +6,8 @@ import Script from "next/script";
 import { useRouter } from "next/navigation";
 import {
   AGE_CONSENT_TEXT,
-  MARKETING_CONSENT_PREFIX,
+  DELIVERY_NOTICE_PREFIX,
+  MARKETING_CONSENT_TEXT,
   ROADMAP_INTRO,
   ROADMAP_LONG_TEXT_MAX,
   ROADMAP_QUESTIONS,
@@ -184,8 +185,8 @@ function validate(question: QuestionDefinition, answers: Answers): string {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u.test(answers.email.trim())) {
         return "Enter a valid email address.";
       }
-      if (!answers.ageConsent || !answers.marketingConsent) {
-        return "Check both boxes to get your roadmap.";
+      if (!answers.ageConsent) {
+        return "Check the first box to get your roadmap.";
       }
       return "";
     default: {
@@ -681,15 +682,16 @@ function QuestionInput({ question, answers, update, toggle, invalid, describedBy
       </label>
       <label className={styles.check}>
         <input type="checkbox" checked={answers.marketingConsent}
-          onChange={(event) => update("marketingConsent", event.target.checked)} required />
-        <span>
-          {MARKETING_CONSENT_PREFIX}
-          <Link href="https://www.dreki-solutions.ai/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
-          {" and "}
-          <Link href="https://www.dreki-solutions.ai/terms" target="_blank" rel="noopener noreferrer">Terms</Link>
-          . <span className={styles.optional}>(Required)</span>
-        </span>
+          onChange={(event) => update("marketingConsent", event.target.checked)} />
+        <span>{MARKETING_CONSENT_TEXT} <span className={styles.optional}>(Optional)</span></span>
       </label>
+      <p className={styles.helper}>
+        {DELIVERY_NOTICE_PREFIX}
+        <Link href="https://www.dreki-solutions.ai/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
+        {" and "}
+        <Link href="https://www.dreki-solutions.ai/terms" target="_blank" rel="noopener noreferrer">Terms</Link>
+        .
+      </p>
     </div>
   );
 }

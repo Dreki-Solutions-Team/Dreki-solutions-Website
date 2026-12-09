@@ -213,13 +213,17 @@ export const ROADMAP_QUESTIONS: readonly QuestionDefinition[] = [
   },
 ];
 
-// Exact Q14 checkbox wording. Stored verbatim in every consent record.
+// Exact Q14 wording. Stored verbatim in every consent record.
+// Box 1 is required. Box 2 (marketing tips) is optional: getting the free
+// roadmap never depends on agreeing to marketing (Brett, 2026-12-09).
 export const AGE_CONSENT_TEXT =
   "I'm 18 or older and I make marketing decisions for this business.";
 export const MARKETING_CONSENT_TEXT =
-  "Send my roadmap and occasional marketing tips from Dreki Solutions to this email. I can unsubscribe at any time. See our Privacy Policy and Terms.";
-export const MARKETING_CONSENT_PREFIX =
-  "Send my roadmap and occasional marketing tips from Dreki Solutions to this email. I can unsubscribe at any time. See our ";
+  "Send me occasional marketing tips from Dreki Solutions. I can unsubscribe at any time.";
+// Shown under the boxes. Not a checkbox: the roadmap is what they asked for.
+export const DELIVERY_NOTICE_TEXT =
+  "Your roadmap goes to this email. See our Privacy Policy and Terms.";
+export const DELIVERY_NOTICE_PREFIX = "Your roadmap goes to this email. See our ";
 
 export const ROADMAP_INTRO = {
   title: "Get your free 90-day ad roadmap",

@@ -42,7 +42,7 @@ import {
   sendApprovedRoadmap,
   submitRoadmap,
 } from "../lib/roadmap/pipeline.ts";
-import { AGE_CONSENT_TEXT, MARKETING_CONSENT_TEXT, ROADMAP_QUESTIONS } from "../lib/roadmap/questions.ts";
+import { AGE_CONSENT_TEXT, DELIVERY_NOTICE_TEXT, MARKETING_CONSENT_TEXT, ROADMAP_QUESTIONS } from "../lib/roadmap/questions.ts";
 import { PRIVACY_VERSION, TERMS_VERSION } from "../lib/audit/content.ts";
 
 const payload = (overrides = {}) => ({
@@ -564,9 +564,9 @@ test("submit creates a ClickUp task with every answer and the consent record", a
   const created = clickup.state.created[0];
   assert.equal(created.name, "Smokey Ridge Sauce (Dana)");
   assert.equal(created.status, "new");
-  assert.deepEqual(created.tags, []);
+  assert.deepEqual(created.tags, ["tips-opt-in"]);
   assert.deepEqual(created.custom_fields, [{ id: "rev", value: "opt-20" }, { id: "email", value: "dana@example.com" }]);
-  for (const text of [AGE_CONSENT_TEXT, MARKETING_CONSENT_TEXT, TERMS_VERSION, PRIVACY_VERSION, "Garlic Habanero", "I won't go on camera", "https://smokeyridgesauce.com"]) {
+  for (const text of [AGE_CONSENT_TEXT, MARKETING_CONSENT_TEXT, DELIVERY_NOTICE_TEXT, TERMS_VERSION, PRIVACY_VERSION, "Garlic Habanero", "I won't go on camera", "https://smokeyridgesauce.com"]) {
     assert.ok(created.markdown_content.includes(text), text);
   }
   assert.doesNotMatch(created.markdown_content, /token-123/);
@@ -584,7 +584,26 @@ test("stored answers read back for retries", () => {
 test("under $10K is tagged unqualified", async () => {
   const { deps, clickup } = pipeline();
   await submitRoadmap(deps, validRequest({ revenue: "Under $10K" }));
-  assert.deepEqual(clickup.state.created[0].tags, ["unqualified"]);
+  assert.deepEqual(clickup.state.created[0].tags, ["unqualified", "tips-opt-in"]);
+});
+
+test("the marketing tips box is optional and a no stays a no", async () => {
+  for (const marketingConsent of [false, undefined]) {
+    const request = validRequest({ marketingConsent });
+    assert.equal(request.marketingConsent, false);
+  }
+  const request = validRequest({ marketingConsent: false });
+  const { deps, clickup } = pipeline();
+  const result = await submitRoadmap(deps, request);
+  assert.equal(result.taskId, "t1");
+  const created = clickup.state.created[0];
+  assert.deepEqual(created.tags, []);
+  assert.match(created.markdown_content, /Checkbox 2 \(optional\) shown: "[^"]+" Value: not checked/);
+  assert.match(created.markdown_content, /Marketing tips: no\. Send the roadmap only, no marketing\./);
+  const parsed = parseStoredRequest({ id: "t1", name: "x", status: { status: "new" }, tags: [], markdown_description: created.markdown_content });
+  assert.equal(parsed.marketingConsent, false, "a retry must not opt them in");
+  const optedIn = parseStoredRequest({ id: "t2", name: "x", status: { status: "new" }, tags: [], markdown_description: buildTaskDescription(validRequest(), buildConsentRecord(validRequest(), new Date())) });
+  assert.equal(optedIn.marketingConsent, true);
 });
 
 test("if ClickUp is down the answers still reach Brett by email", async () => {
