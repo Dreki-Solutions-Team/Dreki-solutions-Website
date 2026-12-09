@@ -1,0 +1,259 @@
+/* Food maker roadmap landing page. Mobile first; brand variables only. */
+.page {
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  width: min(100% - 32px, 820px);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.mono,
+.number {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero {
+  padding-block: 0.5rem 2rem;
+  border-bottom: 1px solid var(--line-gold);
+}
+
+.heroTitle {
+  margin: 0.8rem 0 1rem;
+  font-size: clamp(1.9rem, 7vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heroTitle em {
+  display: block;
+  margin-top: 0.6rem;
+  font-style: normal;
+  font-size: 0.62em;
+  line-height: 1.25;
+  color: var(--gold-pale);
+}
+
+.lede {
+  max-width: 60ch;
+  margin: 0 0 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ivory-soft);
+}
+
+.ctaGroup {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.cta {
+  min-height: 56px;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.ctaNote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ivory-muted);
+}
+
+.section {
+  padding-block: 2.25rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.section h2 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  line-height: 1.2;
+}
+
+.section h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
+.body,
+.section p {
+  margin: 0 0 1rem;
+  max-width: 64ch;
+  line-height: 1.65;
+  color: var(--ivory-soft);
+}
+
+.steps,
+.contents,
+.differences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.steps li,
+.contents li,
+.differences li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line-gold);
+  background: var(--obsidian-raised);
+}
+
+.steps p,
+.contents p,
+.differences p {
+  margin: 0;
+}
+
+.number {
+  flex: 0 0 auto;
+  min-width: 2ch;
+  padding-top: 0.1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+}
+
+.contents strong,
+.differences strong {
+  color: var(--ivory);
+}
+
+.example {
+  margin: 1.5rem 0 0;
+  padding: 1.1rem 1.2rem;
+  border-left: 3px solid var(--gold-bright);
+  background: rgba(216, 177, 90, 0.05);
+}
+
+.example figcaption {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+
+.example blockquote {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ivory);
+}
+
+.example p {
+  margin: 0;
+}
+
+.quotes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quotes li {
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--line-gold);
+  font-size: 1.05rem;
+  color: var(--ivory);
+}
+
+.fit {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.fit > div {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-gold);
+  background: var(--obsidian-raised);
+}
+
+.fit ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--ivory-soft);
+}
+
+.faq {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.faq details {
+  border: 1px solid var(--line-gold);
+  background: var(--obsidian-raised);
+}
+
+.faq summary {
+  min-height: 52px;
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ivory);
+  list-style-position: inside;
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1rem 1rem;
+}
+
+.closing p {
+  font-size: 1.05rem;
+}
+
+.disclaimer {
+  margin: 2rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--ivory-muted);
+}
+
+.disclaimer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .cta {
+    width: auto;
+    min-width: 320px;
+  }
+
+  .fit {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fit h2 {
+    grid-column: 1 / -1;
+  }
+}
