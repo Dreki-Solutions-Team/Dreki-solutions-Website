@@ -241,7 +241,7 @@ function Services() {
               {service.prices.length > 0 && <dl className="forge-service-prices">
                 {service.prices.map(price => <div key={price.name}>
                   <dt>{price.name}</dt>
-                  <dd><strong>{price.amount}</strong>{price.term && <> <small>with a {price.term}</small></>}</dd>
+                  <dd><strong>{price.amount}</strong>{price.term && <> <small>{price.term}</small></>}</dd>
                 </div>)}
               </dl>}
               {service.href && (

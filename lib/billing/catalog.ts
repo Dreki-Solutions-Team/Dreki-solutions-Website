@@ -1,5 +1,8 @@
 export const BILLING_SCOPE = "dreki-website-services-v1";
-export const BILLING_TERMS = "2026-11-21";
+export const BILLING_TERMS = "2026-12-08";
+// Subscriptions sold under these terms keep their three-month commitment.
+// Every later term version is month to month with no minimum.
+export const COMMITMENT_TERMS = "2026-11-21";
 export const billingOffers = {
   "business-brand-kit": {
     name: "Business brand kit",
@@ -36,4 +39,4 @@ export function offerKey(value: unknown): value is OfferKey {
   return typeof value === "string" && Object.hasOwn(billingOffers, value);
 }
 export const monthlyAgreement =
-  "$1,000 billed monthly in advance. Three-month minimum: three monthly payments, $3,000 total before applicable tax. Then renews monthly until canceled. You may request cancellation at any time; it takes effect no earlier than the end of your first three months, then at the end of the current paid monthly period.";
+  "$1,000 billed monthly in advance. No minimum: month to month until canceled. You may request cancellation at any time; it takes effect at the end of the current paid monthly period.";

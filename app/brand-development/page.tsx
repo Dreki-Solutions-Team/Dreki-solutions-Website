@@ -64,7 +64,7 @@ export default function BrandDevelopmentPage() {
             <div className="service-offer">
               <h3>Monthly content retainer</h3>
               <p className="service-price">
-                <strong>{servicePricing.monthlyContent}</strong> with a{" "}
+                <strong>{servicePricing.monthlyContent}</strong>,{" "}
                 {servicePricing.minimumTerm}.
               </p>
               <p>
