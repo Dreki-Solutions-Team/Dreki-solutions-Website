@@ -18,7 +18,18 @@ All values below are server-only and go in Vercel (Project > Settings > Environm
 | `ROADMAP_POSTAL_ADDRESS` | Yes, before the first send | Your PO box or business mailing address. Use `\n` for line breaks. Maker emails refuse to send without it (CAN-SPAM). |
 | `ROADMAP_SIGNING_SECRET` | Yes | Any random string of 32+ characters. Signs unsubscribe links. Generate: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
 
-Already set for other features and reused here: `CRON_SECRET`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_EXPECTED_HOSTNAME`, `TURNSTILE_EXPECTED_ACTION` (`lead_form`).
+### Turnstile (not set in Vercel as of 2026-12-09, so add these too)
+
+The quiz and the server check share these with the site's other forms. With any of them missing, every quiz submission fails closed with "delivery unavailable".
+
+| Variable | Where to get it |
+| --- | --- |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare dashboard > Turnstile > Add widget. Hostnames `dreki-solutions.ai` and `www.dreki-solutions.ai`, mode Managed. Copy the site key. It is read at build time, so redeploy after adding it. |
+| `TURNSTILE_SECRET_KEY` | The secret key from the same Turnstile widget. |
+| `TURNSTILE_EXPECTED_HOSTNAME` | `www.dreki-solutions.ai` (the host the quiz page is served from). |
+| `TURNSTILE_EXPECTED_ACTION` | `lead_form` |
+
+Already set and reused: `CRON_SECRET` (Production).
 
 ## Gmail
 
