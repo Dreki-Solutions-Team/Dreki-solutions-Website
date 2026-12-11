@@ -1,3 +1,4 @@
+import { postAuditClickUpLead } from "./clickup-lead.ts";
 import { SMS_CONSENT, SMS_CONSENT_VERSION, TERMS_AGREEMENT, TERMS_VERSION, PRIVACY_VERSION } from "./content.ts";
 import type { AuditRequest } from "./validation.ts";
 
@@ -48,8 +49,15 @@ export async function deliverAuditRequest(data: AuditRequest): Promise<boolean> 
       signal: AbortSignal.timeout(10_000),
     });
     const result = await response.json().catch(() => null);
-    return response.ok && typeof result?.id === "string" && result.id.length > 0;
+    const accepted = response.ok && typeof result?.id === "string" && result.id.length > 0;
+    if (!accepted) return false;
   } catch {
     return false;
   }
+  try {
+    await postAuditClickUpLead(data);
+  } catch {
+    console.error("audit clickup lead failed");
+  }
+  return true;
 }
