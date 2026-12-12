@@ -16,7 +16,7 @@ npm test
 `npm run build` creates the standard `.next` output used by Vercel. The
 Vinext/Sites build remains available through `npm run build:sites`.
 
-Google Analytics (`G-9NPJ7GQ70H`) loads from the shared root layout on all pages.
+Google Analytics (`G-9NPJ7GQ70H` and `G-B1ZZKQWN3M`) loads from the shared root layout on all pages.
 Keep enhanced measurement for browser history changes enabled in the Google
 Analytics web stream to track navigation between pages. Optional Cloudflare
 Web Analytics uses `NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` when configured.
