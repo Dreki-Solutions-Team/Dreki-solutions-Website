@@ -11,8 +11,8 @@
     "build:sites": "node scripts/run-vinext.mjs build",
     "start": "next start",
     "start:sites": "node scripts/run-vinext.mjs start",
-    "test": "npm run build:sites && node --test tests/leads-validation.test.mjs tests/audit.test.mjs tests/blog.test.mjs tests/voice.test.mjs tests/billing.test.mjs tests/rendered-html.test.mjs",
-    "test:unit": "node --test tests/leads-validation.test.mjs tests/audit.test.mjs tests/blog.test.mjs tests/voice.test.mjs tests/billing.test.mjs",
+    "test": "npm run build:sites && node --test tests/leads-validation.test.mjs tests/audit.test.mjs tests/blog.test.mjs tests/voice.test.mjs tests/billing.test.mjs tests/roadmap.test.mjs tests/rendered-html.test.mjs",
+    "test:unit": "node --test tests/leads-validation.test.mjs tests/audit.test.mjs tests/blog.test.mjs tests/voice.test.mjs tests/billing.test.mjs tests/roadmap.test.mjs",
     "test:rendered": "npm run build:sites && node --test tests/rendered-html.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
@@ -21,8 +21,10 @@
     "blog:setup": "node --env-file-if-exists=.env.local scripts/setup-blog.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@fontsource-variable/cinzel": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@tiptap/extension-drag-handle-react": "3.35.0",
     "@tiptap/extension-image": "3.35.0",
     "@tiptap/extension-text-align": "3.35.0",

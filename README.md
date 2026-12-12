@@ -43,6 +43,15 @@ across serverless instances if traffic requires it.
 
 Sofia files confirmed caller messages through `POST /api/voice/capture`. Delivery creates a ClickUp task and sends email with the existing Gmail credential. The checklist for `VOICE_CLICKUP_LIST_ID` and `VOICE_NOTIFY_EMAIL` is in `docs/voice-env.md`.
 
+## Food maker ad roadmap
+
+`/roadmap` is the landing page and `/roadmap/start` is the 14-question quiz. A submission
+creates a ClickUp task, Claude Sonnet drafts a 90-day Meta ad roadmap into a task comment,
+and Brett edits and approves it in ClickUp before the site emails it from Gmail. Nothing is
+emailed without approval. No phone number is collected and no texts are sent. Variables,
+Gmail and ClickUp setup, and how the pipeline runs are in `docs/roadmap-env.md`. The prompt
+is `lib/roadmap/prompt.ts`.
+
 ## Structure
 
 - `app/` contains the server-rendered page and focused client experience.

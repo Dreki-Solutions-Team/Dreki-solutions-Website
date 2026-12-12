@@ -21,6 +21,13 @@ const routeExpectations = [
     socialImage: true,
   },
   {
+    path: "/roadmap",
+    title: "Free 90-Day Ad Roadmap for Snack Food Makers | Dreki Solutions",
+    h1: "Your posts aren't the problem. Nobody's seeing them. Get a free 90-day ad roadmap built from your numbers.",
+    indexable: true,
+    socialImage: true,
+  },
+  {
     path: "/",
     title:
       "Social Media Marketing and Branding for Small Businesses | Dreki Solutions",
@@ -743,4 +750,61 @@ test("service checkout exposes the approved choice and commitment without tracki
     if (path.startsWith("/billing/cancel"))
       assert.ok(textContent(markup).includes("expired or is invalid"));
   }
+});
+
+test("roadmap landing page carries the approved copy with no em dashes or banned words", async () => {
+  const page = await fetchBuilt("/roadmap");
+  assert.equal(page.status, 200);
+  const text = textContent(visibleMarkup(page.body));
+  for (const phrase of [
+    "For small-batch snack makers doing $10K to $50K a month",
+    "Build My Free Roadmap",
+    "About 8 to 12 minutes. No call. No credit card.",
+    "Answer 14 questions.",
+    "Your 90-Day Target:",
+    "The Mistake to Skip:",
+    "What is Brett's ad agent?",
+    "Storefront Check, Hero Pick, 30-Day Batch, Test Launch, Weekly Cut, Second Bite, Storefront Fix.",
+    "Not for you if:",
+    "Do you guarantee results?",
+    "Two ways this goes.",
+    "Dreki Solutions is not affiliated with or endorsed by Meta.",
+  ]) {
+    assert.ok(text.includes(phrase), `/roadmap is missing: ${phrase}`);
+  }
+  assert.equal(/—/u.test(text), false, "/roadmap must not contain em dashes");
+  for (const word of ["game-changer", "unlock", "skyrocket", "explode", "secret", "hack", "guru", "crush it"]) {
+    assert.equal(text.toLowerCase().includes(word), false, `/roadmap contains banned word: ${word}`);
+  }
+  const starts = tagsNamed(page.body, "a")
+    .map(attributesFor)
+    .filter((attributes) => attributes.get("href") === "/roadmap/start");
+  assert.ok(starts.length >= 2, "/roadmap needs a top and bottom quiz button");
+  assert.doesNotMatch(text, /phone number|text message/i, "the roadmap funnel collects no phone and sends no SMS");
+});
+
+test("roadmap quiz, thanks and unsubscribe pages render and stay out of search", async () => {
+  for (const [path, h1] of [
+    ["/roadmap/start", "Get your free 90-day ad roadmap"],
+    ["/roadmap/thanks", "Got it. Your roadmap arrives by email within 24 hours."],
+    ["/roadmap/unsubscribe", "Unsubscribe from roadmap marketing emails"],
+  ]) {
+    const page = await fetchBuilt(path);
+    assert.equal(page.status, 200, path);
+    const h1s = [...page.body.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+    assert.equal(h1s.length, 1, `${path} must render one H1`);
+    assert.equal(textContent(h1s[0][1]), h1);
+    const robots = tagsNamed(page.body, "meta")
+      .map(attributesFor)
+      .filter((attributes) => attributes.get("name") === "robots")
+      .map((attributes) => attributes.get("content")?.toLowerCase() ?? "");
+    assert.ok(robots.some((content) => content.includes("noindex")), `${path} must be noindex`);
+    assert.equal(/—/u.test(textContent(visibleMarkup(page.body))), false, `${path} has an em dash`);
+  }
+  const start = textContent(visibleMarkup((await fetchBuilt("/roadmap/start")).body));
+  assert.ok(start.includes("Answer 14 questions about your brand."));
+  assert.ok(start.includes("About 8 to 12 minutes on a phone. No call required."));
+  const sitemap = (await fetchBuilt("/sitemap.xml")).body;
+  assert.match(sitemap, /<loc>https:\/\/www\.dreki-solutions\.ai\/roadmap<\/loc>/);
+  assert.doesNotMatch(sitemap, /roadmap\/(start|thanks|unsubscribe)/);
 });
